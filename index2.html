@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Training Center Ghazali Consulting - halaman sedang dalam pembangunan.">
+  <title>Training Center — Ghazali Consulting</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="navbar">
+    <a class="brand" href="index.html" aria-label="Ghazali Consulting beranda">
+      <img src="logo.png" alt="Ghazali Consulting" width="633" height="380">
+    </a>
+    <button class="menu-toggle" type="button" aria-label="Buka menu" aria-expanded="false">☰</button>
+    <nav class="nav-links" aria-label="Navigasi utama">
+      <a href="index.html#layanan">Layanan</a>
+      <a href="index.html#keunggulan">Keunggulan</a>
+      <a href="index2.html" aria-current="page">Training Center</a>
+      <a class="nav-cta" href="index.html#kontak">Hubungi Kami</a>
+    </nav>
+  </header>
+
+  <main class="construction">
+    <div class="construction-card">
+      <div class="construction-icon" aria-hidden="true">◷</div>
+      <div class="section-label">Training Center</div>
+      <h1>Under Construction</h1>
+      <p>Halaman Training Center sedang kami siapkan. Silakan kembali lagi untuk melihat program pelatihan terbaru.</p>
+      <a class="button button-primary" href="index.html">Kembali ke Beranda <span>→</span></a>
+    </div>
+  </main>
+
+  <footer>
+    <a class="brand footer-brand" href="index.html" aria-label="Ghazali Consulting beranda">
+      <img src="logo.png" alt="Ghazali Consulting" width="633" height="380">
+    </a>
+    <p><strong>Ghazali Consulting</strong><br>Vila Bukit Waringin No. 13, Desa Cimanggis, Kecamatan Bojonggede<br>Kabupaten Bogor, Jawa Barat</p>
+    <p>© 2026 Ghazali Consulting</p>
+  </footer>
+
+  <script>
+    const toggle = document.querySelector('.menu-toggle');
+    const nav = document.querySelector('.nav-links');
+    toggle.addEventListener('click', () => {
+      const open = nav.classList.toggle('open');
+      toggle.setAttribute('aria-expanded', open);
+    });
+  </script>
+</body>
+</html>
