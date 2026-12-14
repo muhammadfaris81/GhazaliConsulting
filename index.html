@@ -49,8 +49,7 @@
             <span>2026</span>
           </div>
           <div class="mini-chart">
-            <div class="bar bar-a"></div><div class="bar bar-b"></div><div class="bar bar-c"></div>
-            <div class="bar bar-d"></div><div class="bar bar-e"></div><div class="bar bar-f"></div>
+            <img src="istockphoto-506603586-612x612.jpg" alt="Dokumen administrasi perpajakan dan pena" loading="lazy">
           </div>
           <div class="card-stats">
             <div><span>Pajak</span><strong>Administrasi</strong></div>
@@ -77,19 +76,55 @@
     </section>
 
     <section class="services" id="layanan">
-      <article class="service-card">
-        <div class="service-number">01</div>
-        <div class="service-icon">⌘</div>
-        <h3>Administrasi Pajak</h3>
-        <p>Pendampingan pengelolaan administrasi perpajakan dengan proses yang rapi dan terstruktur.</p>
-        <ul>
-          <li>PPh 21 (Hitung dan Lapor)</li>
-          <li>Pelaporan PPh Unifikasi</li>
-          <li>Manajemen PPN</li>
-          <li>PPh Tahunan (Layanan Laporan Keuangan dan Lapor)</li>
-        </ul>
-        <a href="#kontak">Diskusikan kebutuhan <span>→</span></a>
-      </article>
+      <div class="service-carousel" aria-label="Daftar layanan Ghazali Consulting">
+        <div class="service-track">
+          <article class="service-card">
+            <div class="service-number">01</div>
+            <div class="service-icon">⌘</div>
+            <h3>Administrasi Pajak</h3>
+            <p>Pendampingan pengelolaan administrasi perpajakan dengan proses yang rapi dan terstruktur.</p>
+            <ul>
+              <li>PPh 21 (Hitung dan Lapor)</li>
+              <li>Pelaporan PPh Unifikasi</li>
+              <li>Manajemen PPN</li>
+              <li>PPh Tahunan (Layanan Laporan Keuangan dan Lapor)</li>
+            </ul>
+            <a href="#kontak">Diskusikan kebutuhan <span>→</span></a>
+          </article>
+
+          <article class="service-card">
+            <div class="service-number">02</div>
+            <div class="service-icon">↗</div>
+            <h3>Manajemen Pajak</h3>
+            <p>Konsultasi untuk sinkronisasi laporan keuangan dengan laporan pajak secara tepat dan terarah.</p>
+            <ul>
+              <li>Konsultasi kepatuhan perpajakan</li>
+              <li>Sinkronisasi laporan keuangan dan pajak</li>
+              <li>Evaluasi kewajiban dan risiko pajak</li>
+              <li>Perencanaan administrasi perpajakan</li>
+            </ul>
+            <a href="#kontak">Diskusikan kebutuhan <span>→</span></a>
+          </article>
+
+          <article class="service-card">
+            <div class="service-number">03</div>
+            <div class="service-icon">✓</div>
+            <h3>Payroll Management PPh 21</h3>
+            <p>Pengelolaan payroll yang terintegrasi untuk memastikan perhitungan PPh 21 tetap akurat dan rapi.</p>
+            <ul>
+              <li>Penghitungan PPh 21 karyawan</li>
+              <li>Pengelolaan komponen payroll</li>
+              <li>Rekonsiliasi data penghasilan</li>
+              <li>Penyusunan data pelaporan pajak</li>
+            </ul>
+            <a href="#kontak">Diskusikan kebutuhan <span>→</span></a>
+          </article>
+        </div>
+
+        <button class="carousel-button carousel-prev" type="button" aria-label="Layanan sebelumnya">‹</button>
+        <button class="carousel-button carousel-next" type="button" aria-label="Layanan berikutnya">›</button>
+        <div class="carousel-dots" aria-label="Navigasi layanan"></div>
+      </div>
     </section>
 
     <section class="why" id="keunggulan">
@@ -97,10 +132,21 @@
         <div class="section-label">Mengapa Memilih Kami</div>
         <h2>Partner yang membantu Anda bergerak lebih maju.</h2>
       </div>
-      <div class="why-grid">
-        <div><span>01</span><h3>Pendekatan Personal</h3><p>Solusi disesuaikan dengan tujuan dan kondisi Anda.</p></div>
-        <div><span>02</span><h3>Profesional & Terarah</h3><p>Didampingi dengan proses yang jelas dan komunikatif.</p></div>
-        <div><span>03</span><h3>Fleksibel</h3><p>Pilih layanan privat atau kelas sesuai kebutuhan.</p></div>
+      <div class="why-grid testimonial-grid">
+        <figure class="testimonial">
+          <blockquote>“Laporan saya beres, tidak khawatir DJP menghubungi saya mengenai pajak.”</blockquote>
+          <figcaption>
+            <strong>Brianixxa</strong>
+            <span>Influencer</span>
+          </figcaption>
+        </figure>
+        <figure class="testimonial">
+          <blockquote>“Ghazali Consulting memberikan pendampingan perpajakan yang profesional, responsif, dan terstruktur. Seluruh kebutuhan administrasi dan pelaporan pajak perusahaan dapat dikelola dengan rapi sehingga kami dapat fokus pada pengembangan bisnis.”</blockquote>
+          <figcaption>
+            <strong>Muhammad Arifai</strong>
+            <span>Direktur, PT Indo Mineral Survei</span>
+          </figcaption>
+        </figure>
       </div>
     </section>
 
@@ -133,6 +179,44 @@
       const open = nav.classList.toggle('open');
       toggle.setAttribute('aria-expanded', open);
     });
+
+    const carousel = document.querySelector('.service-carousel');
+    const track = document.querySelector('.service-track');
+    const cards = [...document.querySelectorAll('.service-card')];
+    const dotsContainer = document.querySelector('.carousel-dots');
+    let activeSlide = 0;
+    let carouselTimer;
+
+    cards.forEach((_, index) => {
+      const dot = document.createElement('button');
+      dot.type = 'button';
+      dot.className = 'carousel-dot';
+      dot.setAttribute('aria-label', `Tampilkan layanan ${index + 1}`);
+      dot.addEventListener('click', () => showSlide(index, true));
+      dotsContainer.appendChild(dot);
+    });
+
+    function showSlide(index, restartTimer = false) {
+      activeSlide = (index + cards.length) % cards.length;
+      track.style.transform = `translateX(-${activeSlide * 100}%)`;
+      document.querySelectorAll('.carousel-dot').forEach((dot, dotIndex) => {
+        dot.classList.toggle('active', dotIndex === activeSlide);
+      });
+      if (restartTimer) startCarousel();
+    }
+
+    function startCarousel() {
+      clearInterval(carouselTimer);
+      carouselTimer = setInterval(() => showSlide(activeSlide + 1), 4500);
+    }
+
+    document.querySelector('.carousel-prev').addEventListener('click', () => showSlide(activeSlide - 1, true));
+    document.querySelector('.carousel-next').addEventListener('click', () => showSlide(activeSlide + 1, true));
+    carousel.addEventListener('mouseenter', () => clearInterval(carouselTimer));
+    carousel.addEventListener('mouseleave', startCarousel);
+
+    showSlide(0);
+    startCarousel();
   </script>
 </body>
 </html>
