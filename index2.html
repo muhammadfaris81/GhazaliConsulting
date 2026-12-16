@@ -17,21 +17,45 @@
     </a>
     <button class="menu-toggle" type="button" aria-label="Buka menu" aria-expanded="false">☰</button>
     <nav class="nav-links" aria-label="Navigasi utama">
-      <a href="index.html#layanan">Layanan</a>
-      <a href="index.html#keunggulan">Keunggulan</a>
+      <a href="index.html">Tax Advisory</a>
       <a href="index2.html" aria-current="page">Training Center</a>
       <a class="nav-cta" href="index.html#kontak">Hubungi Kami</a>
     </nav>
   </header>
 
-  <main class="construction">
-    <div class="construction-card">
-      <div class="construction-icon" aria-hidden="true">◷</div>
-      <div class="section-label">Training Center</div>
-      <h1>Under Construction</h1>
-      <p>Halaman Training Center sedang kami siapkan. Silakan kembali lagi untuk melihat program pelatihan terbaru.</p>
-      <a class="button button-primary" href="index.html">Kembali ke Beranda <span>→</span></a>
-    </div>
+  <main class="training-page">
+    <section class="training-intro" aria-labelledby="training-title">
+      <div class="section-label">Ghazali Consulting · Training Center</div>
+      <h1 id="training-title">Belajar, bertumbuh, berdampak.</h1>
+      <p>Temukan program dan wawasan praktis untuk mendukung perkembangan individu maupun tim.</p>
+    </section>
+
+    <section class="training-content" aria-label="Materi Training Center">
+      <div class="training-tabs" role="tablist" aria-label="Kategori materi">
+        <button id="tab-courses" class="training-tab" type="button" role="tab" aria-selected="true" aria-controls="panel-courses" tabindex="0">Courses</button>
+        <button id="tab-team" class="training-tab" type="button" role="tab" aria-selected="false" aria-controls="panel-team" tabindex="-1">Team Training</button>
+        <button id="tab-tips" class="training-tab" type="button" role="tab" aria-selected="false" aria-controls="panel-tips" tabindex="-1">Tips</button>
+      </div>
+
+      <div id="panel-courses" class="training-panel" role="tabpanel" aria-labelledby="tab-courses" tabindex="0">
+        <span class="panel-index">01 / COURSES</span>
+        <h2>Courses</h2>
+        <p>Program pembelajaran terarah untuk membantu Anda mengembangkan kompetensi dan mencapai tujuan profesional.</p>
+        <div class="training-placeholder"><span aria-hidden="true">＋</span><p>Program courses akan segera hadir.</p></div>
+      </div>
+      <div id="panel-team" class="training-panel" role="tabpanel" aria-labelledby="tab-team" tabindex="0" hidden>
+        <span class="panel-index">02 / TEAM TRAINING</span>
+        <h2>Team Training</h2>
+        <p>Pelatihan kolaboratif yang dirancang untuk kebutuhan, tantangan, dan arah pertumbuhan organisasi Anda.</p>
+        <div class="training-placeholder"><span aria-hidden="true">＋</span><p>Program team training akan segera hadir.</p></div>
+      </div>
+      <div id="panel-tips" class="training-panel" role="tabpanel" aria-labelledby="tab-tips" tabindex="0" hidden>
+        <span class="panel-index">03 / TIPS</span>
+        <h2>Tips</h2>
+        <p>Ide singkat dan panduan praktis untuk diterapkan dalam rutinitas kerja dan pengembangan diri.</p>
+        <div class="training-placeholder"><span aria-hidden="true">＋</span><p>Tips dan wawasan akan segera hadir.</p></div>
+      </div>
+    </section>
   </main>
 
   <footer>
@@ -56,6 +80,31 @@
     toggle.addEventListener('click', () => {
       const open = nav.classList.toggle('open');
       toggle.setAttribute('aria-expanded', open);
+    });
+
+    const tabs = [...document.querySelectorAll('[role="tab"]')];
+    const activateTab = (tab) => {
+      tabs.forEach((item) => {
+        const selected = item === tab;
+        item.setAttribute('aria-selected', selected);
+        item.tabIndex = selected ? 0 : -1;
+        document.getElementById(item.getAttribute('aria-controls')).hidden = !selected;
+      });
+      tab.focus();
+    };
+
+    tabs.forEach((tab, index) => {
+      tab.addEventListener('click', () => activateTab(tab));
+      tab.addEventListener('keydown', (event) => {
+        let nextIndex = index;
+        if (event.key === 'ArrowRight') nextIndex = (index + 1) % tabs.length;
+        else if (event.key === 'ArrowLeft') nextIndex = (index - 1 + tabs.length) % tabs.length;
+        else if (event.key === 'Home') nextIndex = 0;
+        else if (event.key === 'End') nextIndex = tabs.length - 1;
+        else return;
+        event.preventDefault();
+        activateTab(tabs[nextIndex]);
+      });
     });
   </script>
 </body>
