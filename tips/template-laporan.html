@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Pelajari bagaimana template Excel dapat menghemat waktu saat membuat laporan bulanan.">
+  <title>Kenapa Kita Masih Membuat Laporan yang Sama dari Nol Setiap Bulan? — Ghazali Consulting</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+  <header class="navbar">
+    <a class="brand" href="../index.html" aria-label="Ghazali Consulting beranda">
+      <img src="../logo.png" alt="Ghazali Consulting" width="633" height="380">
+    </a>
+    <button class="menu-toggle" type="button" aria-label="Buka menu" aria-expanded="false">☰</button>
+    <nav class="nav-links" aria-label="Navigasi utama">
+      <a href="../index.html">Tax Advisory</a>
+      <a href="../index2.html" aria-current="page">Training Center</a>
+      <a class="nav-cta" href="../index.html#kontak">Hubungi Kami</a>
+    </nav>
+  </header>
+
+  <main class="training-page">
+    <section class="training-intro" aria-labelledby="tips-title">
+      <div class="section-label">Ghazali Consulting · Tips</div>
+      <h1 id="tips-title">Tips &amp; Wawasan</h1>
+      <p><a href="../index2.html">← Kembali ke daftar Tips</a></p>
+    </section>
+
+    <article class="tip-article">
+      <header class="tip-article-header">
+        <time class="tip-article-date" datetime="2026-12-16">16 Desember 2026</time>
+        <h2>Kenapa Kita Masih Membuat Laporan yang Sama dari Nol Setiap Bulan?</h2>
+      </header>
+      <div class="tip-article-body">
+        <p>Coba ingat-ingat.</p>
+        <p>Berapa kali kamu membuka Excel, membuat tabel, mengatur lebar kolom, memberi warna pada header, lalu memasukkan rumus yang sebenarnya sama dengan laporan bulan sebelumnya?</p>
+        <p>Mungkin setiap minggu. Mungkin setiap bulan.</p>
+        <p>Tanpa disadari, kita sering menghabiskan waktu untuk mengulang pekerjaan yang sebenarnya bisa disederhanakan.</p>
+        <p>Padahal, Excel punya satu konsep sederhana yang bisa mengubah cara kita bekerja: template.</p>
+        <p>Bayangkan kamu punya laporan bulanan yang membutuhkan waktu 30 menit hanya untuk menyiapkan formatnya.</p>
+        <p>Kalau laporan itu dibuat 12 kali dalam setahun, berarti ada 6 jam yang dihabiskan hanya untuk menyiapkan format yang sama.</p>
+        <p>Sekarang bayangkan jika kamu cukup membuat format tersebut sekali, kemudian menggunakannya kembali setiap bulan.</p>
+        <p>Waktu yang sebelumnya digunakan untuk menyiapkan laporan bisa dialihkan untuk memeriksa data, menganalisis hasil, atau menyelesaikan pekerjaan lainnya.</p>
+        <p>Itulah mengapa belajar Excel bukan hanya tentang menghafal rumus seperti SUM, IF, atau XLOOKUP.</p>
+        <p>Lebih dari itu, Excel membantu kita membangun cara kerja yang lebih cerdas.</p>
+        <p class="tip-article-question">Jadi, sebelum mulai membuat laporan berikutnya, coba tanyakan pada diri sendiri:<br><strong>“Apakah pekerjaan ini benar-benar harus saya buat ulang dari awal?”</strong></p>
+        <p>Kalau jawabannya tidak, mungkin sudah waktunya kamu membuat template.</p>
+      </div>
+    </article>
+  </main>
+
+  <footer>
+    <a class="brand footer-brand" href="../index.html" aria-label="Ghazali Consulting beranda">
+      <img src="../logo.png" alt="Ghazali Consulting" width="633" height="380">
+    </a>
+    <p><strong>Ghazali Consulting</strong><br>Vila Bukit Waringin No. 13, Desa Cimanggis, Kecamatan Bojonggede<br>Kabupaten Bogor, Jawa Barat<br>
+      <a class="instagram-link" href="https://www.instagram.com/ghazaliconsulting/" target="_blank" rel="noopener noreferrer" aria-label="Buka Instagram Ghazali Consulting">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <rect x="3" y="3" width="18" height="18" rx="5"></rect>
+          <circle cx="12" cy="12" r="4"></circle>
+          <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"></circle>
+        </svg>
+      </a>
+    </p>
+    <p>© 2026 Ghazali Consulting</p>
+  </footer>
+
+  <script>
+    const toggle = document.querySelector('.menu-toggle');
+    const nav = document.querySelector('.nav-links');
+    toggle.addEventListener('click', () => {
+      const open = nav.classList.toggle('open');
+      toggle.setAttribute('aria-expanded', open);
+    });
+  </script>
+</body>
+</html>
