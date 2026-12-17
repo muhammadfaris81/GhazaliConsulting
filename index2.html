@@ -207,6 +207,10 @@
       tab.focus();
     };
 
+    if (window.location.hash === '#tips') {
+      activateTab(document.getElementById('tab-tips'));
+    }
+
     tabs.forEach((tab, index) => {
       tab.addEventListener('click', () => activateTab(tab));
       tab.addEventListener('keydown', (event) => {
