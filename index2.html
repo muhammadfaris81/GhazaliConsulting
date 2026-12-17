@@ -19,7 +19,7 @@
     <nav class="nav-links" aria-label="Navigasi utama">
       <a href="index.html">Tax Advisory</a>
       <a href="index2.html" aria-current="page">Training Center</a>
-      <a class="nav-cta" href="index.html#kontak">Hubungi Kami</a>
+      <a class="nav-cta" href="#kontak">Hubungi Kami</a>
     </nav>
   </header>
 
@@ -57,26 +57,91 @@
               <li>Praktik Excel yang relevan dengan tugas kerja</li>
               <li>Pembelajaran untuk mendukung pengolahan data dan pelaporan</li>
             </ul>
-            <a class="training-contact" href="index.html#kontak">Diskusikan kebutuhan tim <span aria-hidden="true">→</span></a>
+            <a class="training-contact" href="#kontak">Diskusikan kebutuhan tim <span aria-hidden="true">→</span></a>
           </section>
 
           <aside class="trainer-profile" aria-labelledby="trainer-name">
             <span class="trainer-eyebrow">Profil trainer</span>
             <h3 id="trainer-name">Muhammad Faris</h3>
-            <p>Memiliki pengalaman 10 tahun menggunakan Microsoft Excel dalam pekerjaan payroll, serta sertifikasi Excel Expert dan Data Analyst.</p>
+            <p>Memiliki pengalaman 10 tahun menggunakan Microsoft Excel dalam pekerjaan payroll, serta mempunyai sertifikasi sebagai Excel Expert dan Data Analyst.</p>
             <div class="trainer-credentials" aria-label="Pengalaman dan sertifikasi">
               <span>10 tahun pengalaman Excel</span>
-              <span>Sertifikasi Excel Expert</span>
-              <span>Sertifikasi Data Analyst</span>
+              <span>Excel Expert Certified</span>
+              <span>Data Analyst Certified</span>
             </div>
           </aside>
         </div>
         <section class="training-experience" aria-labelledby="training-experience-title">
-          <h3 id="training-experience-title">Pengalaman training &amp; berbagi</h3>
+          <h3 id="training-experience-title">Our Clients</h3>
           <div class="experience-list">
             <div><img src="logo UI.webp" alt="Universitas Indonesia"></div>
             <div><img src="MSIG-Logo.jpg" alt="MSIG"></div>
             <div><img src="logo-prasta trans.png" alt="Prasta"></div>
+          </div>
+        </section>
+        <section class="quotation-section" aria-labelledby="quotation-title">
+          <div class="quotation-card">
+            <h3 id="quotation-title">Get Quotation</h3>
+            <form id="quotation-form" action="https://formsubmit.co/muhammad.faris81@gmail.com" method="POST">
+              <input type="hidden" name="_subject" value="Permintaan Quotation Training">
+              <input type="hidden" name="_template" value="table">
+
+              <div class="quotation-fields">
+                <label class="quotation-field">
+                  <span>Untuk berapa orang?</span>
+                  <select name="Jumlah peserta" required>
+                    <option value="" selected disabled>Pilih jumlah peserta</option>
+                    <option value="Privat">Privat</option>
+                    <option value="2-9 orang">2-9 orang</option>
+                    <option value="10-24 orang">10-24 orang</option>
+                    <option value="24-49 orang">24-49 orang</option>
+                    <option value="50 orang lebih">50 orang lebih</option>
+                  </select>
+                </label>
+
+                <label class="quotation-field">
+                  <span>Offline atau Online</span>
+                  <select name="Metode pelatihan" required>
+                    <option value="" selected disabled>Pilih metode pelatihan</option>
+                    <option value="Offline">Offline</option>
+                    <option value="Online">Online</option>
+                  </select>
+                </label>
+
+                <fieldset class="quotation-training-options">
+                  <legend>Pelatihan apa yang Bapak/Ibu inginkan?</legend>
+                  <div class="quotation-checkbox-grid">
+                    <label><input type="checkbox" name="Pelatihan yang diminati" value="Excel Foundation"> Excel Foundation</label>
+                    <label><input type="checkbox" name="Pelatihan yang diminati" value="Pivot and Reporting"> Pivot and Reporting</label>
+                    <label><input type="checkbox" name="Pelatihan yang diminati" value="Power Query and Automation"> Power Query and Automation</label>
+                    <label><input type="checkbox" name="Pelatihan yang diminati" value="Belum yakin"> Belum yakin</label>
+                  </div>
+                </fieldset>
+
+                <label class="quotation-field">
+                  <span>Nama</span>
+                  <input type="text" name="Nama" autocomplete="name" required>
+                </label>
+
+                <label class="quotation-field">
+                  <span>Email</span>
+                  <input type="email" name="email" autocomplete="email" required>
+                </label>
+
+                <label class="quotation-field">
+                  <span>Company</span>
+                  <input type="text" name="Company" autocomplete="organization">
+                </label>
+
+                <label class="quotation-field quotation-question">
+                  <span>Ada pertanyaan lain?</span>
+                  <textarea name="Pertanyaan tambahan" rows="5"></textarea>
+                </label>
+              </div>
+
+              <button class="button button-primary quotation-submit" type="submit">Kirim Permintaan <span aria-hidden="true">→</span></button>
+              <p class="quotation-note">Data akan diproses oleh FormSubmit.co untuk diteruskan ke email kami.</p>
+            </form>
           </div>
         </section>
       </div>
@@ -95,6 +160,11 @@
       </div>
     </section>
   </main>
+
+  <section class="cta" id="kontak">
+    <div><div class="section-label light">Mulai Sekarang</div><h2>Siap mendukung kebutuhan Anda.</h2></div>
+    <a class="button button-light" href="https://wa.me/6283815424414" target="_blank" rel="noopener noreferrer">Konsultasi Gratis <span>↗</span></a>
+  </section>
 
   <footer>
     <a class="brand footer-brand" href="index.html" aria-label="Ghazali Consulting beranda">
@@ -144,6 +214,22 @@
         activateTab(tabs[nextIndex]);
       });
     });
+
+    const quotationForm = document.querySelector('#quotation-form');
+    if (quotationForm) {
+      const trainingChoices = [...quotationForm.querySelectorAll('input[name="Pelatihan yang diminati"]')];
+      const firstTrainingChoice = trainingChoices[0];
+      const validateTrainingChoices = () => {
+        const hasSelection = trainingChoices.some((choice) => choice.checked);
+        firstTrainingChoice.setCustomValidity(hasSelection ? '' : 'Pilih setidaknya satu jenis pelatihan.');
+      };
+
+      trainingChoices.forEach((choice) => choice.addEventListener('change', validateTrainingChoices));
+      quotationForm.addEventListener('submit', (event) => {
+        validateTrainingChoices();
+        if (!quotationForm.reportValidity()) event.preventDefault();
+      });
+    }
   </script>
 </body>
 </html>
