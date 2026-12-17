@@ -82,10 +82,7 @@
         <section class="quotation-section" aria-labelledby="quotation-title">
           <div class="quotation-card">
             <h3 id="quotation-title">Get Quotation</h3>
-            <form id="quotation-form" action="https://formsubmit.co/muhammad.faris81@gmail.com" method="POST">
-              <input type="hidden" name="_subject" value="Permintaan Quotation Training">
-              <input type="hidden" name="_template" value="table">
-
+            <form id="quotation-form" action="https://wa.me/6283815424414" method="GET">
               <div class="quotation-fields">
                 <label class="quotation-field">
                   <span>Untuk berapa orang?</span>
@@ -140,7 +137,7 @@
               </div>
 
               <button class="button button-primary quotation-submit" type="submit">Kirim Permintaan <span aria-hidden="true">→</span></button>
-              <p class="quotation-note">Data akan diproses oleh FormSubmit.co untuk diteruskan ke email kami.</p>
+              <p class="quotation-note">Setelah dikirim, Anda akan diarahkan ke WhatsApp untuk melanjutkan permintaan quotation.</p>
             </form>
           </div>
         </section>
@@ -227,7 +224,26 @@
       trainingChoices.forEach((choice) => choice.addEventListener('change', validateTrainingChoices));
       quotationForm.addEventListener('submit', (event) => {
         validateTrainingChoices();
-        if (!quotationForm.reportValidity()) event.preventDefault();
+        if (!quotationForm.reportValidity()) {
+          event.preventDefault();
+          return;
+        }
+
+        event.preventDefault();
+        const formData = new FormData(quotationForm);
+        const selectedTraining = formData.getAll('Pelatihan yang diminati').join(', ');
+        const message = [
+          'Permintaan Quotation Training',
+          `Jumlah peserta: ${formData.get('Jumlah peserta')}`,
+          `Metode pelatihan: ${formData.get('Metode pelatihan')}`,
+          `Pelatihan: ${selectedTraining}`,
+          `Nama: ${formData.get('Nama')}`,
+          `Email: ${formData.get('email')}`,
+          `Company: ${formData.get('Company') || '-'}`,
+          `Pertanyaan: ${formData.get('Pertanyaan tambahan') || '-'}`
+        ].join('\n');
+
+        window.location.href = `https://wa.me/6283815424414?text=${encodeURIComponent(message)}`;
       });
     }
   </script>
