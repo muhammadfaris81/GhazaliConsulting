@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Pelajari bagaimana Data Validation membantu menjaga konsistensi input data di Microsoft Excel.">
+  <title>Data Validation: Fitur Sederhana Excel yang Sering Diremehkan — Ghazali Consulting</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+  <header class="navbar">
+    <a class="brand" href="../index.html" aria-label="Ghazali Consulting beranda">
+      <img src="../logo.png" alt="Ghazali Consulting" width="633" height="380">
+    </a>
+    <button class="menu-toggle" type="button" aria-label="Buka menu" aria-expanded="false">☰</button>
+    <nav class="nav-links" aria-label="Navigasi utama">
+      <a href="../index.html">Tax Advisory</a>
+      <a href="../index2.html" aria-current="page">Training Center</a>
+      <a class="nav-cta" href="../index.html#kontak">Hubungi Kami</a>
+    </nav>
+  </header>
+
+  <main class="training-page">
+    <section class="training-intro" aria-labelledby="tips-title">
+      <div class="section-label">Ghazali Consulting · Tips</div>
+      <h1 id="tips-title">Tips &amp; Wawasan</h1>
+      <p><a href="../index2.html">← Kembali ke daftar Tips</a></p>
+    </section>
+
+    <article class="tip-article">
+      <header class="tip-article-header">
+        <time class="tip-article-date" datetime="2026-12-17">17 Desember 2026</time>
+        <h2>Data Validation: Fitur Sederhana Excel yang Sering Diremehkan</h2>
+      </header>
+      <div class="tip-article-body">
+        <p>Di Microsoft Excel, ada suatu fitur yang terlihat sepele, tetapi sebenarnya menjadi modal utama dalam pekerjaan Anda sehari-hari.</p>
+        <p>Misalnya, Anda mempunyai file yang dikerjakan bersama-sama dalam suatu tim. Biasanya, setiap orang memiliki format penulisan yang berbeda, tergantung pada kebiasaan masing-masing individu.</p>
+        <p>Terkadang ada orang yang menulis tanggal secara lengkap, sementara yang lain hanya menggunakan angka.</p>
+        <p>Sebagai contoh, si A menulis tanggal 12 Desember 2026, sedangkan si B menulis 16/12/2026.</p>
+        <p>Hal tersebut terlihat sepele, tetapi akan menjadi berbeda ketika data tersebut akan diolah menggunakan PivotTable atau formula.</p>
+        <p>Ketika tanggal menjadi salah satu data yang akan diolah menggunakan PivotTable, Excel bisa jadi tidak mengenali seluruh isi kolom tersebut sebagai data tanggal. Hal ini dapat terjadi karena tipe datanya bercampur, ada yang tersimpan sebagai teks (text) dan ada yang tersimpan sebagai angka (number).</p>
+        <p>Akibatnya, proses pengolahan data bisa menjadi lebih rumit. Misalnya, tanggal tidak dapat dikelompokkan berdasarkan bulan atau tahun secara otomatis, atau formula yang digunakan tidak menghasilkan perhitungan sebagaimana mestinya.</p>
+        <p>Untuk mengatasi hal tersebut, Excel memiliki fitur bernama Data Validation, yang memungkinkan kita membatasi input data seseorang sesuai dengan kriteria yang telah ditentukan.</p>
+        <p>Data Validation ini bisa kita atur dalam bentuk drop-down list, atau berupa rentang angka apabila kita hanya ingin membatasi input data dalam bentuk angka.</p>
+
+        <p class="tip-article-point"><strong>Apa Itu Data Validation dan Bagaimana Cara Kerjanya?</strong></p>
+        <p>Data Validation adalah fitur Microsoft Excel yang berfungsi untuk mengontrol jenis data yang boleh dimasukkan ke dalam suatu sel.</p>
+        <p>Dengan fitur ini, kita dapat menentukan aturan pengisian data sehingga setiap orang yang menggunakan file tersebut mengikuti standar yang sama.</p>
+        <p>Sebagai contoh, apabila suatu kolom digunakan untuk mengisi tanggal transaksi, kita dapat mengatur Data Validation agar hanya menerima input berupa tanggal dalam periode tertentu, misalnya 1 Januari 2026 sampai 31 Desember 2026.</p>
+        <p>Jika seseorang memasukkan data yang tidak sesuai dengan kriteria tersebut, Excel dapat menampilkan pesan kesalahan (Error Alert) dan menolak input tersebut.</p>
+        <p>Selain tanggal, Data Validation juga dapat digunakan untuk berbagai kebutuhan lainnya, seperti:</p>
+        <ul>
+          <li><strong>List:</strong> Membuat pilihan melalui drop-down list, misalnya status pembayaran yang hanya terdiri dari "Lunas", "Belum Lunas", dan "Dalam Proses".</li>
+          <li><strong>Whole Number:</strong> Membatasi input hanya berupa bilangan bulat, misalnya jumlah barang antara 1 sampai 100.</li>
+          <li><strong>Decimal:</strong> Membatasi input berupa angka desimal dalam rentang tertentu.</li>
+          <li><strong>Date:</strong> Membatasi input agar hanya menerima nilai tanggal yang valid dalam periode yang ditentukan.</li>
+          <li><strong>Time:</strong> Membatasi input berdasarkan rentang waktu tertentu.</li>
+          <li><strong>Text Length:</strong> Membatasi jumlah karakter yang dapat dimasukkan ke dalam suatu sel.</li>
+          <li><strong>Custom:</strong> Membuat aturan validasi khusus menggunakan formula Excel.</li>
+        </ul>
+
+        <p class="tip-article-point"><strong>Mengapa Data Validation Penting?</strong></p>
+        <p>Dalam pekerjaan administrasi, terutama ketika sebuah file digunakan oleh banyak orang, konsistensi data menjadi salah satu faktor penting yang menentukan kemudahan pengolahan data selanjutnya.</p>
+        <p>Data yang tidak konsisten sering kali membuat kita harus menghabiskan waktu tambahan hanya untuk membersihkan dan memperbaiki format sebelum data tersebut dapat dianalisis.</p>
+        <p>Dengan menerapkan Data Validation sejak awal, kita dapat mengurangi risiko kesalahan input, menjaga konsistensi data, dan mempermudah proses pengolahan menggunakan formula, PivotTable, maupun Power Query.</p>
+        <p>Namun, perlu dipahami bahwa Data Validation tidak secara otomatis menyeragamkan tampilan tanggal. Format tampilan tanggal tetap perlu diatur melalui Format Cells, sedangkan Data Validation digunakan untuk membatasi nilai yang dapat dimasukkan. Selain itu, data yang ditempel melalui copy-paste dalam kondisi tertentu dapat melewati aturan validasi.</p>
+
+        <blockquote class="tip-article-quote">Pada akhirnya, penggunaan Excel yang efektif bukan hanya tentang seberapa rumit formula yang kita kuasai, tetapi juga tentang bagaimana kita membangun sistem penginputan data yang baik sejak awal.</blockquote>
+        <p>Karena data yang baik bukan hanya data yang lengkap, tetapi juga data yang konsisten dan siap diolah.</p>
+      </div>
+    </article>
+  </main>
+
+  <footer>
+    <a class="brand footer-brand" href="../index.html" aria-label="Ghazali Consulting beranda">
+      <img src="../logo.png" alt="Ghazali Consulting" width="633" height="380">
+    </a>
+    <p><strong>Ghazali Consulting</strong><br>Vila Bukit Waringin No. 13, Desa Cimanggis, Kecamatan Bojonggede<br>Kabupaten Bogor, Jawa Barat<br>
+      <a class="instagram-link" href="https://www.instagram.com/ghazaliconsulting/" target="_blank" rel="noopener noreferrer" aria-label="Buka Instagram Ghazali Consulting">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <rect x="3" y="3" width="18" height="18" rx="5"></rect>
+          <circle cx="12" cy="12" r="4"></circle>
+          <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"></circle>
+        </svg>
+      </a>
+    </p>
+    <p>© 2026 Ghazali Consulting</p>
+  </footer>
+
+  <script>
+    const toggle = document.querySelector('.menu-toggle');
+    const nav = document.querySelector('.nav-links');
+    toggle.addEventListener('click', () => {
+      const open = nav.classList.toggle('open');
+      toggle.setAttribute('aria-expanded', open);
+    });
+  </script>
+</body>
+</html>
