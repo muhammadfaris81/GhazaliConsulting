@@ -173,6 +173,9 @@ footer { max-width: 1192px; margin: auto; min-height: 130px; border-top: 1px sol
 .tip-article-body p { margin: 0 0 16px; }
 .tip-article-body p:last-child { margin-bottom: 0; }
 .tip-article-point { margin-top: 30px !important; color: var(--navy); font-size: 19px; }
+.tip-article-figure { margin: 24px 0 30px; }
+.tip-article-figure img { display: block; width: 100%; height: auto; border: 1px solid #d9e3de; border-radius: 8px; }
+.tip-article-figure figcaption { margin-top: 10px; color: var(--muted); font-size: 13px; text-align: center; }
 .tip-article-quote { margin: 28px 0; padding: 18px 22px; border-left: 3px solid var(--teal); background: rgba(13,148,136,.06); color: var(--navy); font-weight: 600; }
 .tip-article-question { padding-left: 18px; border-left: 3px solid var(--teal); color: var(--navy); }
 
