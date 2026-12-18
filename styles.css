@@ -133,6 +133,7 @@ footer { max-width: 1192px; margin: auto; min-height: 130px; border-top: 1px sol
 .training-contact:focus-visible { outline: 2px solid var(--teal); outline-offset: 4px; }
 .trainer-profile { background: var(--navy); border-color: var(--navy); }
 .trainer-profile .trainer-eyebrow { color: #a9d8ce; }
+.trainer-photo { width: 120px; height: 120px; margin-top: 18px; display: block; border: 3px solid rgba(255,255,255,.8); border-radius: 50%; object-fit: cover; object-position: 50% 52%; }
 .trainer-profile h3 { margin-top: 18px; color: white; font-size: 26px; }
 .trainer-profile > p { color: #c4d5d4; }
 .trainer-credentials { display: grid; gap: 10px; margin-top: 24px; }

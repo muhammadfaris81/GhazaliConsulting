@@ -62,9 +62,11 @@
 
           <aside class="trainer-profile" aria-labelledby="trainer-name">
             <span class="trainer-eyebrow">Profil trainer</span>
+            <img class="trainer-photo" src="WhatsApp Image 2026-12-06 at 10.03.28.jpeg" alt="Muhammad Faris" width="120" height="120">
             <h3 id="trainer-name">Muhammad Faris</h3>
             <p>Memiliki pengalaman 10 tahun menggunakan Microsoft Excel dalam pekerjaan payroll, serta mempunyai sertifikasi sebagai Excel Expert dan Data Analyst.</p>
             <div class="trainer-credentials" aria-label="Pengalaman dan sertifikasi">
+               <span>Tenaga Kependidikan di Universitas Indonesia</span>
               <span>10 tahun pengalaman Excel</span>
               <span>Excel Expert Certified</span>
               <span>Data Analyst Certified</span>
@@ -207,8 +209,14 @@
       tab.focus();
     };
 
-    if (window.location.hash === '#tips') {
-      activateTab(document.getElementById('tab-tips'));
+    const hashTab = {
+      '#courses': 'tab-courses',
+      '#team': 'tab-team',
+      '#tips': 'tab-tips'
+    }[window.location.hash];
+
+    if (hashTab) {
+      activateTab(document.getElementById(hashTab));
     }
 
     tabs.forEach((tab, index) => {
