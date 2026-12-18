@@ -19,7 +19,7 @@
     <nav class="nav-links" aria-label="Navigasi utama">
       <a href="index.html">Tax Advisory</a>
       <a href="index2.html" aria-current="page">Training Center</a>
-      <a class="nav-cta" href="#kontak">Hubungi Kami</a>
+      <a class="nav-cta" href="#quotation-form">Hubungi Kami</a>
     </nav>
   </header>
 
@@ -57,7 +57,7 @@
               <li>Praktik Excel yang relevan dengan tugas kerja</li>
               <li>Pembelajaran untuk mendukung pengolahan data dan pelaporan</li>
             </ul>
-            <a class="training-contact" href="#kontak">Diskusikan kebutuhan tim <span aria-hidden="true">→</span></a>
+            <a class="training-contact" href="#quotation-form">Diskusikan kebutuhan tim <span aria-hidden="true">→</span></a>
           </section>
 
           <aside class="trainer-profile" aria-labelledby="trainer-name">
@@ -209,15 +209,33 @@
       tab.focus();
     };
 
-    const hashTab = {
-      '#courses': 'tab-courses',
-      '#team': 'tab-team',
-      '#tips': 'tab-tips'
-    }[window.location.hash];
+    const activateHashTarget = () => {
+      const hashTab = {
+        '#courses': 'tab-courses',
+        '#team': 'tab-team',
+        '#tips': 'tab-tips',
+        '#quotation-form': 'tab-team'
+      }[window.location.hash];
 
-    if (hashTab) {
-      activateTab(document.getElementById(hashTab));
-    }
+      if (hashTab) {
+        activateTab(document.getElementById(hashTab));
+      }
+
+      if (window.location.hash === '#quotation-form') {
+        requestAnimationFrame(() => document.getElementById('quotation-title').scrollIntoView({ block: 'start' }));
+      }
+    };
+
+    activateHashTarget();
+    window.addEventListener('hashchange', activateHashTarget);
+
+    const quotationLink = document.querySelector('.nav-cta[href="#quotation-form"]');
+    quotationLink.addEventListener('click', (event) => {
+      event.preventDefault();
+      activateTab(document.getElementById('tab-team'));
+      history.replaceState(null, '', '#quotation-form');
+      requestAnimationFrame(() => document.getElementById('quotation-title').scrollIntoView({ block: 'start' }));
+    });
 
     tabs.forEach((tab, index) => {
       tab.addEventListener('click', () => activateTab(tab));
