@@ -8,9 +8,227 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v=20261218">
+  <style>
+    .certificate-popup {
+      position: fixed;
+      top: 92px;
+      right: 24px;
+      z-index: 1000;
+      width: 190px;
+      padding: 14px;
+      border: 1px solid rgba(13, 55, 57, .16);
+      border-radius: 14px;
+      background: rgba(255, 255, 255, .96);
+      box-shadow: 0 14px 38px rgba(13, 55, 57, .22);
+      animation: certificate-popup-in .45s ease-out;
+    }
+
+    .certificate-popup-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .certificate-popup-title {
+      color: var(--navy);
+      font-family: 'Manrope', sans-serif;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: .04em;
+      text-transform: uppercase;
+    }
+
+    .certificate-popup-close {
+      width: 28px;
+      height: 28px;
+      padding: 0;
+      border: 0;
+      border-radius: 50%;
+      background: #e9f1ef;
+      color: var(--navy);
+      font-size: 20px;
+      line-height: 1;
+      cursor: pointer;
+    }
+
+    .certificate-popup-close:hover,
+    .certificate-popup-close:focus-visible {
+      background: #d8e8e4;
+    }
+
+    .certificate-popup-images {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 1;
+    }
+
+    .certificate-popup-image {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      border-radius: 8px;
+      background: white;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity .6s ease;
+    }
+
+    .certificate-popup-image.is-active {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .certificate-popup-image-small {
+      inset: 12.5%;
+      width: 75%;
+      height: 75%;
+    }
+
+    .certificate-popup[hidden] {
+      display: none;
+    }
+
+    @keyframes certificate-popup-in {
+      from {
+        opacity: 0;
+        transform: translateY(-12px) scale(.96);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    @media (max-width: 560px) {
+      .certificate-popup {
+        top: auto;
+        right: 12px;
+        bottom: 12px;
+        width: 150px;
+        padding: 11px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .certificate-popup {
+        animation: none;
+      }
+
+      .certificate-popup-image {
+        transition: none;
+      }
+    }
+
+    @media print {
+      .certificate-popup {
+        display: none;
+      }
+    }
+
+    .portfolio-carousel {
+      position: relative;
+      max-width: 700px;
+      aspect-ratio: 16 / 9;
+      overflow: hidden;
+      margin: 42px 0 0;
+      border-radius: 8px;
+      background: #d9e3de;
+      box-shadow: 0 12px 30px rgba(13, 55, 57, .12);
+    }
+
+    .portfolio-client-layout {
+      max-width: 1192px;
+      margin-top: 42px;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 260px;
+      gap: 20px;
+      align-items: start;
+    }
+
+    .portfolio-client-layout .portfolio-carousel {
+      width: 100%;
+      max-width: none;
+      margin: 0;
+    }
+
+    .portfolio-client-layout .training-experience {
+      margin-top: 0;
+    }
+
+    .portfolio-client-layout .experience-list {
+      max-width: none;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      padding: 12px;
+    }
+
+    .portfolio-client-layout .experience-list div {
+      min-height: 62px;
+    }
+
+    .portfolio-client-layout .experience-list img {
+      height: 55px;
+    }
+
+    .quotation-section {
+      display: flex;
+      justify-content: center;
+    }
+
+    .quotation-card {
+      width: 100%;
+    }
+
+    .portfolio-carousel-image {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity .8s ease;
+    }
+
+    .portfolio-carousel-image.is-active {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .portfolio-carousel-image {
+        transition: none;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .portfolio-client-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .portfolio-client-layout .training-experience {
+        margin-top: 24px;
+      }
+    }
+  </style>
 </head>
 <body>
+  <aside class="certificate-popup" aria-label="Logo sertifikasi">
+    <div class="certificate-popup-header">
+      <span class="certificate-popup-title">We are certified from</span>
+      <button class="certificate-popup-close" type="button" aria-label="Tutup popup sertifikasi">×</button>
+    </div>
+    <div class="certificate-popup-images">
+      <img class="certificate-popup-image is-active" src="images.jpg" alt="Sertifikasi Power Query oleh XELPLUS">
+      <img class="certificate-popup-image" src="images2.png" alt="Sertifikasi Microsoft Office Specialist Expert">
+      <img class="certificate-popup-image certificate-popup-image-small" src="images (1)3.jpg" alt="Sertifikasi Data Analytics oleh ACCA">
+    </div>
+  </aside>
+
   <header class="navbar">
     <a class="brand" href="index.html" aria-label="Ghazali Consulting beranda">
       <img src="logo.png" alt="Ghazali Consulting" width="633" height="380">
@@ -32,19 +250,19 @@
 
     <section class="training-content" aria-label="Materi Training Center">
       <div class="training-tabs" role="tablist" aria-label="Kategori materi">
-        <button id="tab-courses" class="training-tab" type="button" role="tab" aria-selected="true" aria-controls="panel-courses" tabindex="0">Courses</button>
-        <button id="tab-team" class="training-tab" type="button" role="tab" aria-selected="false" aria-controls="panel-team" tabindex="-1">Team Training</button>
+        <button id="tab-team" class="training-tab" type="button" role="tab" aria-selected="true" aria-controls="panel-team" tabindex="0">Team Training</button>
         <button id="tab-tips" class="training-tab" type="button" role="tab" aria-selected="false" aria-controls="panel-tips" tabindex="-1">Tips</button>
+        <button id="tab-courses" class="training-tab" type="button" role="tab" aria-selected="false" aria-controls="panel-courses" tabindex="-1">Courses</button>
       </div>
 
-      <div id="panel-courses" class="training-panel" role="tabpanel" aria-labelledby="tab-courses" tabindex="0">
-        <span class="panel-index">01 / COURSES</span>
+      <div id="panel-courses" class="training-panel" role="tabpanel" aria-labelledby="tab-courses" tabindex="0" hidden>
+        <span class="panel-index">03 / COURSES</span>
         <h2>Courses</h2>
         <p>Program pembelajaran terarah untuk membantu Anda mengembangkan kompetensi dan mencapai tujuan profesional.</p>
         <div class="training-placeholder"><span aria-hidden="true">＋</span><p>Program courses akan segera hadir.</p></div>
       </div>
-      <div id="panel-team" class="training-panel" role="tabpanel" aria-labelledby="tab-team" tabindex="0" hidden>
-        <span class="panel-index">02 / TEAM TRAINING</span>
+      <div id="panel-team" class="training-panel" role="tabpanel" aria-labelledby="tab-team" tabindex="0">
+        <span class="panel-index">01 / TEAM TRAINING</span>
         <h2>Team Training</h2>
         <p>Pelatihan Microsoft Excel untuk tim, dengan materi yang disesuaikan pada kebutuhan kerja dan tingkat kemampuan peserta.</p>
         <div class="team-training-grid">
@@ -73,14 +291,26 @@
             </div>
           </aside>
         </div>
-        <section class="training-experience" aria-labelledby="training-experience-title">
-          <h3 id="training-experience-title">Our Clients</h3>
-          <div class="experience-list">
-            <div><img src="logo UI.webp" alt="Universitas Indonesia"></div>
-            <div><img src="MSIG-Logo.jpg" alt="MSIG"></div>
-            <div><img src="logo-prasta trans.png" alt="Prasta"></div>
-          </div>
-        </section>
+        <div class="portfolio-client-layout">
+          <section class="portfolio-carousel" aria-label="Portofolio pelatihan">
+            <img class="portfolio-carousel-image is-active" src="foto portfolio/A7V00521.jpg" alt="Pelatihan Microsoft Excel di Universitas Indonesia" loading="eager">
+            <img class="portfolio-carousel-image" src="foto portfolio/A7V00526.jpg" alt="Sesi pelatihan Microsoft Excel" loading="lazy">
+            <img class="portfolio-carousel-image" src="foto portfolio/A7V00536.jpg" alt="Peserta pelatihan Microsoft Excel" loading="lazy">
+            <img class="portfolio-carousel-image" src="foto portfolio/A7V00547.jpg" alt="Trainer menjelaskan materi Microsoft Excel" loading="lazy">
+            <img class="portfolio-carousel-image" src="foto portfolio/WhatsApp Image 2026-12-18 at 14.40.34.jpeg" alt="Pelatihan Microsoft Office" loading="lazy">
+            <img class="portfolio-carousel-image" src="foto portfolio/WhatsApp Image 2026-12-18 at 14.40.341.jpeg" alt="Peserta mengikuti pelatihan Microsoft Office" loading="lazy">
+            <img class="portfolio-carousel-image" src="foto portfolio/WhatsApp Image 2026-12-18 at 14.40.59.jpeg" alt="Sesi pelatihan Microsoft Office" loading="lazy">
+          </section>
+          <section class="training-experience" aria-labelledby="training-experience-title">
+            <h3 id="training-experience-title">Our Clients</h3>
+            <div class="experience-list">
+              <div><img src="logo UI.webp" alt="Universitas Indonesia"></div>
+              <div><img src="MSIG-Logo.jpg" alt="MSIG"></div>
+              <div><img src="logo-prasta trans.png" alt="Prasta"></div>
+              <div><img src="UNISMU_logo.png" alt="UNISMU"></div>
+            </div>
+          </section>
+        </div>
         <section class="quotation-section" aria-labelledby="quotation-title">
           <div class="quotation-card">
             <h3 id="quotation-title">Get Quotation</h3>
@@ -145,7 +375,7 @@
         </section>
       </div>
       <div id="panel-tips" class="training-panel" role="tabpanel" aria-labelledby="tab-tips" tabindex="0" hidden>
-        <span class="panel-index">03 / TIPS</span>
+        <span class="panel-index">02 / TIPS</span>
         <h2>Tips</h2>
         <p>Ide singkat dan panduan praktis untuk diterapkan dalam rutinitas kerja dan pengembangan diri.</p>
         <div class="tip-list" aria-label="Daftar artikel Tips">
@@ -285,6 +515,30 @@
         window.location.href = `https://wa.me/6283815424414?text=${encodeURIComponent(message)}`;
       });
     }
+
+    const certificatePopup = document.querySelector('.certificate-popup');
+    const certificatePopupClose = document.querySelector('.certificate-popup-close');
+    certificatePopupClose.addEventListener('click', () => {
+      certificatePopup.hidden = true;
+    });
+
+    const certificateImages = [...document.querySelectorAll('.certificate-popup-image')];
+    let activeCertificateIndex = 0;
+
+    window.setInterval(() => {
+      certificateImages[activeCertificateIndex].classList.remove('is-active');
+      activeCertificateIndex = (activeCertificateIndex + 1) % certificateImages.length;
+      certificateImages[activeCertificateIndex].classList.add('is-active');
+    }, 2500);
+
+    const portfolioImages = [...document.querySelectorAll('.portfolio-carousel-image')];
+    let activePortfolioIndex = 0;
+
+    window.setInterval(() => {
+      portfolioImages[activePortfolioIndex].classList.remove('is-active');
+      activePortfolioIndex = (activePortfolioIndex + 1) % portfolioImages.length;
+      portfolioImages[activePortfolioIndex].classList.add('is-active');
+    }, 3500);
   </script>
 </body>
 </html>
